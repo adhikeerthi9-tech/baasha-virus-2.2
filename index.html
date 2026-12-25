@@ -1,0 +1,176 @@
+index.html
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAASHA VIRUS</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#020805;
+ color:#00ff66;
+ font-family:monospace;
+ text-align:center;
+ overflow:hidden;
+}
+
+canvas{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ z-index:-1;
+}
+
+.main{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+}
+
+.skull{
+ font-size:85px;
+ animation:glow 2s infinite;
+}
+
+h1{
+ font-size:38px;
+ letter-spacing:5px;
+ text-shadow:0 0 15px #00ff66;
+ animation:show 2s;
+}
+
+p{color:#aaffbb}
+
+button{
+ background:#00ff66;
+ color:black;
+ border:0;
+ padding:15px 35px;
+ font-weight:bold;
+ font-size:16px;
+ border-radius:6px;
+ margin-top:25px;
+}
+
+#dashboard{display:none}
+
+@keyframes glow{
+ 50%{filter:drop-shadow(0 0 20px #00ff66)}
+}
+
+@keyframes show{
+ from{opacity:0}
+ to{opacity:1}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="main" id="intro">
+ <div class="skull">☠️</div>
+ <h1>BAASHA VIRUS</h1>
+ <p>WELCOME TO MY WORLD</p>
+ <p>INITIALIZING SYSTEM...</p>
+ <button onclick="enter()">ENTER SYSTEM</button>
+</div>
+
+<div class="main" id="dashboard">
+ <div class="skull">☠️</div>
+ <h1>BAASHA VIRUS</h1>
+ <p>PERSONAL DASHBOARD</p>
+ <p>STATUS: SYSTEM ONLINE</p>
+ <p>WELCOME BAASHA</p><button onclick="scanSystem()">SYSTEM SCAN</button>
+<p id="scanResult">SYSTEM READY</p><p id="liveClock">DATE & TIME</p>
+ <button onclick="location.reload()">BACK</button>
+</div>
+
+<script>
+function enter(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("dashboard").style.display="flex";
+}
+  function scanSystem(){
+ const result=document.getElementById("scanResult");
+
+ result.innerHTML="SCANNING SYSTEM...";
+
+ setTimeout(()=>{
+ result.innerHTML="SCAN COMPLETE ✓<br>SYSTEM STATUS: ONLINE";
+ },3000);
+}
+function updateClock(){
+ document.getElementById("liveClock").innerHTML =
+ new Date().toLocaleString();
+}
+updateClock();
+setInterval(updateClock,1000);
+const c=document.getElementById("matrix");
+const ctx=c.getContext("2d");
+let drops=[];
+
+function resize(){
+ c.width=window.innerWidth;
+ c.height=window.innerHeight;
+ drops=Array(Math.floor(c.width/16)).fill(1);
+}
+
+resize();
+window.addEventListener("resize",resize);
+
+function draw(){
+ ctx.fillStyle="rgba(0,0,0,0.08)";
+ ctx.fillRect(0,0,c.width,c.height);
+ ctx.fillStyle="#00ff66";
+ ctx.font="15px monospace";
+
+ drops.forEach((y,i)=>{
+  let t=Math.random()>0.5?"01":"10";
+  ctx.fillText(t,i*16,y*16);
+
+  if(y*16>c.height && Math.random()>0.975)
+   drops[i]=0;
+
+  drops[i]++;
+ });
+}
+
+setInterval(draw,50);
+</script>function saveProfile(){
+
+ let name = document.getElementById("userName").value;
+ let city = document.getElementById("userCity").value;
+
+ if(name === "" || city === ""){
+   alert("Fill all details");
+   return;
+ }
+
+ document.getElementById("profileResult").innerHTML =
+   "<h2>MY PROFILE</h2>" +
+   "Name: " + name +
+   "<br>City: " + city;
+}
+
+</body>
+</html>
+<h2>CREATE PROFILE</h2>
+
+<input id="userName" placeholder="Your Name">
+<br><br>
+
+<input id="userCity" placeholder="Your City">
+<br><br>
+
+<button onclick="saveProfile()">SAVE PROFILE</button>
+
+<div id="profileResult"></div>
